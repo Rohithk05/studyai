@@ -1,0 +1,178 @@
+.home-page { max-width: 900px; }
+
+.hero {
+  text-align: center;
+  padding: 40px 0 50px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(108,99,255,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(108,99,255,0.3);
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  color: var(--text);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 17px;
+  color: var(--text2);
+  max-width: 520px;
+  margin: 0 auto 30px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: center;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-stat strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-stat span { font-size: 12px; color: var(--text3); font-weight: 500; }
+.hero-stat-divider { width: 1px; height: 32px; background: var(--border); }
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.feature-purple::before { background: linear-gradient(90deg, var(--accent), #a78bfa); }
+.feature-pink::before { background: linear-gradient(90deg, var(--accent2), #f472b6); }
+.feature-green::before { background: linear-gradient(90deg, var(--accent3), #34d399); }
+.feature-yellow::before { background: linear-gradient(90deg, var(--accent4), #f59e0b); }
+.feature-blue::before { background: linear-gradient(90deg, #60a5fa, #38bdf8); }
+.feature-orange::before { background: linear-gradient(90deg, #fb923c, #f59e0b); }
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--surface3);
+  box-shadow: var(--shadow);
+}
+
+.feature-card:hover::before { opacity: 1; }
+
+.feature-icon { font-size: 32px; }
+
+.feature-content { flex: 1; }
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.feature-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+.feature-arrow {
+  font-size: 18px;
+  color: var(--text3);
+  align-self: flex-end;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.feature-card:hover .feature-arrow { transform: translateX(4px); color: var(--accent); }
+
+/* CTA Banner */
+.cta-banner {
+  background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(255,107,157,0.1));
+  border: 1px solid rgba(108,99,255,0.3);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cta-content h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.cta-content p { color: var(--text2); font-size: 14px; }
+
+@media (max-width: 768px) {
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .hero-title { font-size: 36px; }
+}
+
+@media (max-width: 480px) {
+  .features-grid { grid-template-columns: 1fr; }
+}
